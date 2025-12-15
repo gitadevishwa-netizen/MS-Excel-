@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My Web Excel</title>
+
+  <!-- Jspreadsheet CSS -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/jspreadsheet-ce/dist/jspreadsheet.css" />
+
+  <!-- Jspreadsheet JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/jspreadsheet-ce/dist/jspreadsheet.js">
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      padding: 10px;
+    }
+    h3 {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<h3>My Web Excel</h3>
+
+<div id="spreadsheet"></div>
+
+<script>
+  jspreadsheet(document.getElementById('spreadsheet'), {
+    data: [
+      ['Item', 'Qty', 'Price', 'Total'],
+      ['Pen', 2, 10, '=B2*C2'],
+      ['Book', 3, 50, '=B3*C3']
+    ],
+    columns: [
+      { type: 'text', title: 'Item', width: 120 },
+      { type: 'number', title: 'Qty', width: 80 },
+      { type: 'number', title: 'Price', width: 100 },
+      { type: 'number', title: 'Total', width: 120 }
+    ],
+    minDimensions: [8, 15]
+  });
+</script>
+
+</body>
+</html>
